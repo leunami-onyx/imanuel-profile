@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imanuel Noe — Digital & Technology Enthusiast | Bachelor of Information Systems, Satya Wacana Christian University</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:'#f97316'}}}}</script>
+
+
+
+
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:68px;}
+section[id]{scroll-margin-top:68px;}
+body {
+  background: #050505;
+  color: #f4f4f5;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+.glass {
+  background: rgba(15, 15, 15, 0.45);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+.btn-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+
+
+
+
+</head>
+<body class="selection:bg-brand selection:text-white">
+<header class="relative min-h-screen flex flex-col overflow-hidden">
+  <div class="absolute inset-0 bg-[url('cover.jpg')] bg-cover bg-center blur-[5px] scale-105"></div>
+  <div class="absolute inset-0 bg-black/35"></div>
+  <div class="fixed top-0 inset-x-0 z-50 px-6 pt-4">
+    <nav class="glass max-w-7xl mx-auto flex justify-between items-center px-6 py-3.5">
+      <span class="font-semibold tracking-wider text-white/80 text-xs">IMANUEL • SWCU</span>
+      <div class="hidden md:flex gap-6 text-[11px] tracking-widest text-white/60">
+        <a href="#home" class="hover:text-white transition py-1 px-3 rounded-full hover:bg-white/10" data-i18n="nav-home">HOME</a>
+        <a href="#about" class="hover:text-white transition py-1 px-3 rounded-full hover:bg-white/10" data-i18n="nav-about">ABOUT</a>
+        <a href="#experience" class="hover:text-white transition py-1 px-3 rounded-full hover:bg-white/10" data-i18n="nav-exp">EXPERIENCE</a>
+        <a href="#projects" class="hover:text-white transition py-1 px-3 rounded-full hover:bg-white/10" data-i18n="nav-proj">PROJECTS</a>
+        <a href="#contact" class="hover:text-white transition py-1 px-3 rounded-full hover:bg-white/10" data-i18n="nav-contact">CONTACT</a>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="setLang('id')" data-lang-btn="id" class="btn-glass text-[11px] py-2 px-3 text-white/80">ID</button>
+        <button onclick="setLang('en')" data-lang-btn="en" class="btn-glass text-[11px] py-2 px-3 text-white/80 !bg-white/20 !text-white">EN</button>
+      </div>
+    </nav>
+  </div>
+  <div id="home" class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-28 pb-10">
+    <p class="text-brand text-lg tracking-[0.3em] mb-4 font-bold" data-i18n="hello">HELLO, I AM</p>
+    <h1 class="text-6xl md:text-8xl font-black leading-tight text-white" data-i18n="hero-title">Imanuel</h1>
+    <p class="text-white/90 mt-6 text-base tracking-wide max-w-2xl font-medium" data-i18n="hero-sub">Digital & Technology Enthusiast — Bachelor of Information Systems Graduate<br><span class="text-brand">Satya Wacana Christian University (SWCU) • 2024</span></p>
+    <p class="text-zinc-300 mt-4 text-sm max-w-xl" data-i18n="hero-focus">Focus: document automation, web apps, data-driven information systems. Based in Bengkayang, West Kalimantan.</p>
+    <a href="#about" class="btn-glass mt-16 text-sm px-10 py-4" data-i18n="hero-btn">LET'S START →</a>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent pointer-events-none"></div>
+</header>
+
+<section id="about" class="py-6 px-6 max-w-6xl mx-auto">
+  <h2 class="text-center text-brand font-black tracking-widest text-sm mb-3" data-i18n="about-title">ABOUT ME</h2>
+  <div class="w-10 h-0.5 bg-brand mx-auto mb-6"></div>
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div class="relative bg-neutral-900 border border-brand/30 aspect-[4/5] flex items-center justify-center overflow-hidden">
+      <img id="profilePhoto" src="passport.jpg" alt="Imanuel Noe" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 right-0 bg-brand text-white text-[11px] tracking-widest text-center py-2">IMANUEL • SWCU 2024</div>
+    </div>
+    <div class="glass p-8">
+      <h3 class="text-2xl font-bold leading-tight text-white" data-i18n="prof-title">Professional Profile</h3>
+      <p class="mt-4 text-sm text-zinc-300 leading-relaxed" data-i18n="prof-text1">
+        Information Systems graduate from Satya Wacana Christian University (2024) with a focus on data-driven information systems, 
+        document automation, and robust database administration. I specialize in bridging the gap between field operations 
+        and digital infrastructure through efficient, maintainable, and practical technical solutions.
+      </p>
+      <p class="mt-3 text-sm text-zinc-300 leading-relaxed" data-i18n="prof-text2">
+        My approach centers on native-first principles, prioritizing YAGNI (You Ain't Gonna Need It) to ensure clean, 
+        impactful, and long-term sustainable software architecture.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2 text-[11px]">
+        <span class="border border-zinc-800 px-3 py-1 text-zinc-400">Python • Node • Tailwind • SQLite • Oracle DB</span>
+      </div>
+      <div class="mt-6 flex gap-3">
+        <a href="#projects" class="btn-glass text-xs tracking-widest px-6 py-3 font-semibold" data-i18n="btn-view-projects">VIEW PROJECTS</a>
+        <a href="#contact" class="btn-glass text-xs tracking-widest px-6 py-3" data-i18n="btn-contact-me">CONTACT ME</a>
+      </div>
+      <div class="mt-8 grid grid-cols-3 gap-6 border-t border-zinc-900 pt-6">
+        <div><p class="text-brand font-black text-xl">2</p><p class="text-[11px] text-zinc-500 tracking-widest" data-i18n="stat-projects">FEATURED PROJECTS</p></div>
+        <div><p class="text-brand font-black text-xl">2024</p><p class="text-[11px] text-zinc-500 tracking-widest" data-i18n="stat-grad">UKSW GRADUATE</p></div>
+        <div><p class="text-brand font-black text-xl">BKY</p><p class="text-[11px] text-zinc-500 tracking-widest" data-i18n="stat-based">BASED</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="py-4 px-6 max-w-6xl mx-auto border-t border-zinc-900">
+  <div class="grid md:grid-cols-2 gap-8">
+    <div class="glass bg-white/5 p-6 border border-zinc-900">
+      <p class="text-brand text-xs font-mono tracking-widest" data-i18n="edu-title">EDUCATION</p>
+      <h3 class="font-bold mt-2" data-i18n="edu-degree">Bachelor of Information Systems</h3>
+      <p class="text-sm text-brand" data-i18n="edu-uni">Satya Wacana Christian University — Salatiga, Central Java</p>
+      <p class="text-xs text-zinc-500 mt-1" data-i18n="edu-desc">Graduated 2024 • Focus: Information Systems, application development & data management</p>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900">
+      <p class="text-brand text-xs font-mono tracking-widest">BASE</p>
+      <h3 class="font-bold mt-2" data-i18n="base-city">Bengkayang, West Kalimantan</h3>
+      <p class="text-sm text-zinc-400 mt-1" data-i18n="base-desc">Based in Bengkayang, West Kalimantan. Local-first workflow, focus on efficiency and data integrity.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="py-4 px-6 max-w-6xl mx-auto border-t border-zinc-900">
+  <h2 class="text-center text-brand font-black tracking-widest text-sm mb-3" data-i18n="exp-title">EXPERIENCE & ORGANIZATION</h2>
+  <div class="w-10 h-0.5 bg-brand mx-auto mb-6"></div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition">
+      <span class="text-brand text-xs font-mono" data-i18n="org-label">ORGANIZATION</span>
+      <h3 class="font-bold mt-1" data-i18n="org-title">HMPSI-UKSW</h3>
+      <p class="text-xs text-zinc-500" data-i18n="org-sub">Student Association of Information Systems — Satya Wacana Christian University (HMPSI-SWCU)</p>
+      <p class="text-sm text-zinc-400 mt-3" data-i18n="org-desc">Active in HMPSI — collaboration, campus events, and developing soft skills in leadership & communication.</p>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition">
+      <span class="text-brand text-xs font-mono" data-i18n="com-label">2019 • COMMITTEE</span>
+      <h3 class="font-bold mt-1 text-white" data-i18n="com-title">District-Level E-Sports Tournament</h3>
+      <p class="text-xs text-zinc-400" data-i18n="com-loc">Bengkayang District</p>
+      <p class="text-sm text-zinc-300 mt-3" data-i18n="com-desc">Organizing committee member for the district-level E-Sports tournament — managed technical setup, participant coordination, and event operations.</p>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition">
+      <span class="text-brand text-xs font-mono" data-i18n="fin-label">2022 — 2024 • WORK</span>
+      <h3 class="font-bold mt-1" data-i18n="fin-title">Finance Staff</h3>
+      <p class="text-xs text-zinc-500" data-i18n="fin-org">Secretariat of the Regional House of Representatives (DPRD) — Bengkayang Regency</p>
+      <p class="text-sm text-zinc-400 mt-3" data-i18n="fin-desc">Managed financial administration, budgeting, and reporting for the council secretariat — accuracy, compliance, and tight deadlines.</p>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition">
+      <span class="text-brand text-xs font-mono" data-i18n="ora-label">DATABASE • ADMINISTRATION</span>
+      <h3 class="font-bold mt-1" data-i18n="ora-title">Oracle Database</h3>
+      <p class="text-xs text-zinc-500" data-i18n="ora-sub">Administrator & Developer</p>
+      <p class="text-sm text-zinc-400 mt-3" data-i18n="ora-desc">Skilled in Oracle Database administration, PL/SQL development, performance tuning, and schema design.</p>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition">
+      <span class="text-brand text-xs font-mono" data-i18n="field-label">2025 — PRESENT • WORK</span>
+      <h3 class="font-bold mt-1" data-i18n="field-title">Field Assistant</h3>
+      <p class="text-xs text-zinc-500" data-i18n="field-org">SPPG Bengkayang Sebalo II</p>
+      <p class="text-sm text-zinc-400 mt-3" data-i18n="field-desc">Field operations & coordination — bridging program execution on the ground with data, logistics, and stakeholder communication.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="py-4 px-6 max-w-6xl mx-auto border-t border-zinc-900">
+  <h2 class="text-center text-brand font-black tracking-widest text-sm mb-3" data-i18n="proj-title">PROJECTS</h2>
+  <div class="w-10 h-0.5 bg-brand mx-auto mb-6"></div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition group">
+      <span class="text-brand font-mono text-lg">01</span>
+      <h3 class="font-bold mt-2" data-i18n="esina-title">E-SinaAre</h3>
+      <p class="text-xs text-brand tracking-widest" data-i18n="esina-sub">INITIAL SYSTEM DESIGN</p>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="esina-desc">Initial system design for E-SinaAre — concept, flow, and requirements. Foundation for future development.</p>
+      <div class="mt-4 flex gap-2 text-[11px] text-zinc-500"><span class="border border-zinc-800 px-2 py-1">Concept</span><span class="border border-zinc-800 px-2 py-1">System Design</span></div>
+    </div>
+    <div class="glass bg-white/5 p-6 border border-zinc-900 hover:border-brand/40 transition group">
+      <span class="text-brand font-mono text-lg">02</span>
+      <h3 class="font-bold mt-2" data-i18n="sibbsii-title">SI-BBSII</h3>
+      <p class="text-xs text-brand tracking-widest" data-i18n="sibbsii-sub">INFORMATION SYSTEM - BENGKAYANG SEBALO II • VIBE CODING</p>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="sibbsii-desc">Bengkayang Sebalo II Information System — built with a vibe coding approach, fast delivery, core functionality first.</p>
+      <div class="mt-4 flex gap-2 text-[11px] text-zinc-500"><span class="border border-zinc-800 px-2 py-1">Web App</span><span class="border border-zinc-800 px-2 py-1">SI</span><span class="border border-zinc-800 px-2 py-1">Local-first</span></div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="py-6 px-6 max-w-6xl mx-auto border-t border-white/10">
+  <h2 class="text-center text-white/90 font-black tracking-widest text-sm mb-3" data-i18n="what-title">WHAT I DO</h2>
+  <div class="w-10 h-0.5 bg-white/40 mx-auto mb-6"></div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">01</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w01-title">Web Development</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w01-desc">Building modern, responsive web apps, landing pages, and internal dashboards using Tailwind CSS, JavaScript, and Node.js.</p>
+    </div>
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">02</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w02-title">Database & Oracle Admin</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w02-desc">Managing robust database systems, Oracle database administration, PL/SQL development, schema optimization, and secure data storage.</p>
+    </div>
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">03</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w03-title">System Automation</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w03-desc">Automating repetitive workflows, document processing, local cron jobs, and custom bot integrations for maximum operational efficiency.</p>
+    </div>
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">04</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w04-title">Financial & Admin Systems</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w04-desc">Leveraging experience in public sector administration and financial reporting to design accurate, compliance-ready reporting tools.</p>
+    </div>
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">05</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w05-title">Field Operations & Support</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w05-desc">Bridging ground-level execution with administrative systems, ensuring seamless coordination between field data and management.</p>
+    </div>
+    <div class="glass p-6 hover:bg-white/10 transition">
+      <span class="text-white/40 font-mono text-lg">06</span>
+      <h3 class="font-bold mt-2 text-white" data-i18n="w06-title">Tech Consulting</h3>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="w06-desc">Providing practical, local-first tech recommendations, lightweight architectures, and straightforward problem-solving for digital projects.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="border-t border-zinc-900 py-12 px-6">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center md:text-left">
+    <div>
+      <p class="font-black text-brand tracking-widest text-xs" data-i18n="footer-name">IMANUEL NOE</p>
+      <p class="text-sm text-zinc-400 mt-2" data-i18n="footer-sub">Digital & Technology Enthusiast<br>Bachelor of Information Systems — Satya Wacana Christian University, 2024</p>
+    </div>
+    <div>
+      <p class="text-xs tracking-widest text-zinc-500" data-i18n="contact-title">CONTACT</p>
+      <p class="text-sm mt-2"><a href="tel:+6285770021455" class="text-white hover:text-brand">0857-7002-1455</a> • <a href="mailto:imnlvfx@gmail.com" class="text-brand hover:underline">imnlvfx@gmail.com</a></p>
+      <p class="text-xs text-zinc-500 mt-1" data-i18n="contact-avail">Bengkayang • Available for freelance / remote</p>
+    <div class="mt-8 flex justify-center md:justify-start gap-4 text-sm text-zinc-400">
+      <a href="https://instagram.com/leunami__" target="_blank" class="hover:text-brand transition">Instagram @leunami__</a>
+      <a href="https://tiktok.com/@noe.parker__" target="_blank" class="hover:text-brand transition">TikTok @noe.parker__</a>
+    </div>
+
+    </div>
+    <div class="flex md:justify-end items-center justify-center">
+      <a href="mailto:imnlvfx@gmail.com" class="btn-glass text-xs tracking-widest px-8 py-3" data-i18n="hire-me">HIRE ME →</a>
+    </div>
+  </div>
+  
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.glass, section h2, section .w-10, img').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+});
+</script>
+
+<script>
+const translations = {
+  'id': {
+    'nav-home': 'BERANDA',
+    'nav-about': 'TENTANG',
+    'nav-exp': 'PENGALAMAN',
+    'nav-proj': 'PROYEK',
+    'nav-contact': 'KONTAK',
+    'hello': 'HALO, SAYA',
+    'hero-title': 'Imanuel',
+    'hero-sub': 'Digital & Technology Enthusiast — Lulusan Sarjana Sistem Informasi<br><span class="text-brand">Satya Wacana Christian University (SWCU) • 2024</span>',
+    'hero-focus': 'Fokus: otomasi dokumen, web app, sistem informasi berbasis data. Berbasis di Bengkayang, Kalimantan Barat.',
+    'hero-btn': "LET'S START →",
+    'about-title': 'TENTANG SAYA',
+    'prof-title': 'Profil Profesional',
+    'prof-text1': 'Lulusan Sistem Informasi dari Satya Wacana Christian University (2024) dengan fokus pada sistem informasi berbasis data, otomasi dokumen, dan administrasi basis data yang andal. Saya menjembatani operasional lapangan dengan infrastruktur digital melalui solusi yang efisien, mudah dipelihara, dan praktis.',
+    'prof-text2': 'Pendekatan saya native-first dan YAGNI — membangun arsitektur yang bersih, berdampak, dan berkelanjutan jangka panjang.',
+    'btn-view-projects': 'LIHAT PROYEK',
+    'btn-contact-me': 'HUBUNGI SAYA',
+    'stat-projects': 'PROYEK UNGGULAN',
+    'stat-grad': 'LULUSAN UKSW',
+    'stat-based': 'DOMISILI',
+    'edu-title': 'PENDIDIKAN',
+    'edu-degree': 'Sarjana Sistem Informasi',
+    'edu-uni': 'Satya Wacana Christian University — Salatiga, Jawa Tengah',
+    'edu-desc': 'Lulus 2024 • Fokus: Sistem Informasi, pengembangan aplikasi & manajemen data',
+    'base-title': 'DOMISILI',
+    'base-city': 'Bengkayang, Kalimantan Barat',
+    'base-desc': 'Berbasis di Bengkayang, Kalimantan Barat. Alur kerja local-first, fokus efisiensi dan integritas data.',
+    'exp-title': 'PENGALAMAN & ORGANISASI',
+    'org-label': 'ORGANISASI',
+    'org-title': 'HMPSI-SWCU',
+    'org-sub': 'Himpunan Mahasiswa Sistem Informasi — Satya Wacana Christian University (HMPSI-SWCU)',
+    'org-desc': 'Aktif di HMPSI — kolaborasi, event kampus, pengembangan kepemimpinan & komunikasi.',
+    'com-label': '2019 • KEPANITIAAN',
+    'com-title': 'Turnamen E-Sports Tingkat Kecamatan',
+    'com-loc': 'Kecamatan Bengkayang',
+    'com-desc': 'Anggota panitia turnamen E-Sports tingkat kecamatan — mengelola persiapan teknis, koordinasi peserta, dan operasional acara.',
+    'fin-label': '2022 — 2024 • PEKERJAAN',
+    'fin-title': 'Staf Keuangan',
+    'fin-org': 'Sekretariat DPRD Kabupaten Bengkayang',
+    'fin-desc': 'Mengelola administrasi keuangan, penganggaran, dan pelaporan sekretariat dewan — akurat, patuh regulasi, tepat waktu.',
+    'ora-label': 'BASIS DATA • ADMINISTRASI',
+    'ora-title': 'Oracle Database',
+    'ora-sub': 'Administrator & Developer',
+    'ora-desc': 'Terampil dalam administrasi Oracle Database, pengembangan PL/SQL, tuning performa, dan desain skema.',
+    'field-label': '2025 — SEKARANG • PEKERJAAN',
+    'field-title': 'Asisten Lapangan',
+    'field-org': 'SPPG Bengkayang Sebalo II',
+    'field-desc': 'Operasional & koordinasi lapangan — menjembatani pelaksanaan program dengan data, logistik, dan komunikasi stakeholder.',
+    'proj-title': 'PROYEK',
+    'esina-title': 'E-SinaAre',
+    'esina-sub': 'RANCANGAN AWAL SISTEM',
+    'esina-desc': 'Rancangan awal E-SinaAre — konsep, alur, dan kebutuhan sistem. Fondasi untuk pengembangan selanjutnya.',
+    'sibbsii-title': 'SI-BBSII',
+    'sibbsii-sub': 'SISTEM INFORMASI - BENGKAYANG SEBALO II • VIBE CODING',
+    'sibbsii-desc': 'Sistem Informasi Bengkayang Sebalo II — dibangun dengan vibe coding, cepat jadi, fokus fungsi inti terlebih dahulu.',
+    'what-title': 'YANG SAYA KERJAKAN',
+    'w01-title': 'Pengembangan Web',
+    'w01-desc': 'Membangun web app modern yang responsif, landing page, dan dashboard internal dengan Tailwind CSS, JavaScript, dan Node.js.',
+    'w02-title': 'Database & Admin Oracle',
+    'w02-desc': 'Mengelola sistem database tangguh, administrasi Oracle, PL/SQL, optimasi skema, dan penyimpanan data yang aman.',
+    'w03-title': 'Otomasi Sistem',
+    'w03-desc': 'Mengotomatisasi alur kerja berulang, pemrosesan dokumen, cron job lokal, dan integrasi bot kustom untuk efisiensi maksimal.',
+    'w04-title': 'Sistem Keuangan & Admin',
+    'w04-desc': 'Memanfaatkan pengalaman di administrasi publik dan pelaporan keuangan untuk merancang alat pelaporan yang akurat dan patuh regulasi.',
+    'w05-title': 'Operasional Lapangan',
+    'w05-desc': 'Menjembatani eksekusi lapangan dengan sistem administrasi, memastikan koordinasi mulus antara data lapangan dan manajemen.',
+    'w06-title': 'Konsultasi Teknologi',
+    'w06-desc': 'Rekomendasi teknologi praktis dan local-first, arsitektur ringan, dan solusi lugas untuk proyek digital.',
+    'footer-name': 'IMANUEL NOE',
+    'footer-sub': 'Digital & Technology Enthusiast<br>Sarjana Sistem Informasi — Satya Wacana Christian University, 2024',
+    'contact-title': 'KONTAK',
+    'contact-avail': 'Bengkayang • Tersedia untuk freelance / remote',
+    'hire-me': 'HIRE ME →'
+  },
+  'en': {
+    'nav-home': 'HOME',
+    'nav-about': 'ABOUT',
+    'nav-exp': 'EXPERIENCE',
+    'nav-proj': 'PROJECTS',
+    'nav-contact': 'CONTACT',
+    'hello': 'HELLO, I AM',
+    'hero-title': 'Imanuel',
+    'hero-sub': 'Digital & Technology Enthusiast — Bachelor of Information Systems Graduate<br><span class="text-brand">Satya Wacana Christian University (SWCU) • 2024</span>',
+    'hero-focus': 'Focus: document automation, web apps, data-driven information systems. Based in Bengkayang, West Kalimantan.',
+    'hero-btn': "LET'S START →",
+    'about-title': 'ABOUT ME',
+    'prof-title': 'Professional Profile',
+    'prof-text1': 'Information Systems graduate from Satya Wacana Christian University (2024) with a focus on data-driven information systems, document automation, and robust database administration. I specialize in bridging the gap between field operations and digital infrastructure through efficient, maintainable, and practical technical solutions.',
+    'prof-text2': 'My approach centers on native-first principles, prioritizing YAGNI (You Ain\'t Gonna Need It) to ensure clean, impactful, and long-term sustainable software architecture.',
+    'btn-view-projects': 'VIEW PROJECTS',
+    'btn-contact-me': 'CONTACT ME',
+    'stat-projects': 'FEATURED PROJECTS',
+    'stat-grad': 'UKSW GRADUATE',
+    'stat-based': 'BASED',
+    'edu-title': 'EDUCATION',
+    'edu-degree': 'Bachelor of Information Systems',
+    'edu-uni': 'Satya Wacana Christian University — Salatiga, Central Java',
+    'edu-desc': 'Graduated 2024 • Focus: Information Systems, application development & data management',
+    'base-title': 'BASE',
+    'base-city': 'Bengkayang, West Kalimantan',
+    'base-desc': 'Based in Bengkayang, West Kalimantan. Local-first workflow, focus on efficiency and data integrity.',
+    'exp-title': 'EXPERIENCE & ORGANIZATION',
+    'org-label': 'ORGANIZATION',
+    'org-title': 'HMPSI-SWCU',
+    'org-sub': 'Student Association of Information Systems — Satya Wacana Christian University (HMPSI-SWCU)',
+    'org-desc': 'Active in HMPSI — collaboration, campus events, and developing soft skills in leadership & communication.',
+    'com-label': '2019 • COMMITTEE',
+    'com-title': 'District-Level E-Sports Tournament',
+    'com-loc': 'Bengkayang District',
+    'com-desc': 'Organizing committee member for the district-level E-Sports tournament — managed technical setup, participant coordination, and event operations.',
+    'fin-label': '2022 — 2024 • WORK',
+    'fin-title': 'Finance Staff',
+    'fin-org': 'Secretariat of the Regional House of Representatives (DPRD) — Bengkayang Regency',
+    'fin-desc': 'Managed financial administration, budgeting, and reporting for the council secretariat — accuracy, compliance, and tight deadlines.',
+    'ora-label': 'DATABASE • ADMINISTRATION',
+    'ora-title': 'Oracle Database',
+    'ora-sub': 'Administrator & Developer',
+    'ora-desc': 'Skilled in Oracle Database administration, PL/SQL development, performance tuning, and schema design.',
+    'field-label': '2025 — PRESENT • WORK',
+    'field-title': 'Field Assistant',
+    'field-org': 'SPPG Bengkayang Sebalo II',
+    'field-desc': 'Field operations & coordination — bridging program execution on the ground with data, logistics, and stakeholder communication.',
+    'proj-title': 'PROJECTS',
+    'esina-title': 'E-SinaAre',
+    'esina-sub': 'INITIAL SYSTEM DESIGN',
+    'esina-desc': 'Initial system design for E-SinaAre — concept, flow, and requirements. Foundation for future development.',
+    'sibbsii-title': 'SI-BBSII',
+    'sibbsii-sub': 'INFORMATION SYSTEM - BENGKAYANG SEBALO II • VIBE CODING',
+    'sibbsii-desc': 'Bengkayang Sebalo II Information System — built with a vibe coding approach, fast delivery, core functionality first.',
+    'what-title': 'WHAT I DO',
+    'w01-title': 'Web Development',
+    'w01-desc': 'Building modern, responsive web apps, landing pages, and internal dashboards using Tailwind CSS, JavaScript, and Node.js.',
+    'w02-title': 'Database & Oracle Admin',
+    'w02-desc': 'Managing robust database systems, Oracle database administration, PL/SQL development, schema optimization, and secure data storage.',
+    'w03-title': 'System Automation',
+    'w03-desc': 'Automating repetitive workflows, document processing, local cron jobs, and custom bot integrations for maximum operational efficiency.',
+    'w04-title': 'Financial & Admin Systems',
+    'w04-desc': 'Leveraging experience in public sector administration and financial reporting to design accurate, compliance-ready reporting tools.',
+    'w05-title': 'Field Operations & Support',
+    'w05-desc': 'Bridging ground-level execution with administrative systems, ensuring seamless coordination between field data and management.',
+    'w06-title': 'Tech Consulting',
+    'w06-desc': 'Providing practical, local-first tech recommendations, lightweight architectures, and straightforward problem-solving for digital projects.',
+    'footer-name': 'IMANUEL NOE',
+    'footer-sub': 'Digital & Technology Enthusiast<br>Bachelor of Information Systems — Satya Wacana Christian University, 2024',
+    'contact-title': 'CONTACT',
+    'contact-avail': 'Bengkayang • Available for freelance / remote',
+    'hire-me': 'HIRE ME →'
+  }
+};
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(translations[lang][key]) el.innerHTML = translations[lang][key];
+  });
+  // active state
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>{
+    b.classList.toggle('!bg-white/20', b.getAttribute('data-lang-btn')===lang);
+    b.classList.toggle('!text-white', b.getAttribute('data-lang-btn')===lang);
+  });
+  localStorage.setItem('lang', lang);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const saved = localStorage.getItem('lang');
+  if(saved) setLang(saved);
+});
+</script>
+</body>
+
+</html>
