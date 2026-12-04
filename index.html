@@ -73,13 +73,9 @@ img{display:block;max-width:100%}
 .playerdock.is-playing .play-btn .icon-play{display:none}
 .playerdock.is-playing .play-btn .icon-pause{display:block}
 .playerdock.is-playing .player-label i{animation:playerPulse 1.1s ease-in-out infinite}
+.playerdock.is-loading .play-btn{animation:playerPulse 1.1s ease-in-out infinite}
 @keyframes playerPulse{0%,100%{opacity:1}50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.playerdock.is-playing .player-label i{animation:none}}
-.loop-btn{width:38px;height:38px;flex-shrink:0;background:transparent;color:var(--muted);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0}
-.loop-btn svg{width:18px;height:18px;display:block;fill:currentColor}
-.loop-btn:hover{border-color:var(--ink);color:var(--ink)}
-.loop-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.loop-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-reduced-motion:reduce){.playerdock.is-playing .player-label i{animation:none}.playerdock.is-loading .play-btn{animation:none}}
 .seek-wrap{flex:1;min-width:0;display:flex;align-items:center}
 .seek{--p:0%;-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:22px;background:transparent;cursor:pointer;display:block}
 .seek:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
@@ -104,8 +100,6 @@ img{display:block;max-width:100%}
   .player-controls{flex:none;width:100%;height:56px;padding:6px 14px;gap:10px}
   .play-btn{width:40px;height:40px}
   .play-btn svg{width:17px;height:17px}
-  .loop-btn{width:34px;height:34px}
-  .loop-btn svg{width:16px;height:16px}
   .player-time{font-size:10px}
 }
 main,section[id]{scroll-margin-top:52px}
@@ -612,21 +606,18 @@ footer{background:var(--paper)}
 <div class="playerdock" id="playerdock" role="region" aria-label="Pemutar media">
   <div class="player-meta">
     <span class="player-label mono"><i aria-hidden="true"></i><span data-i18n="player.now">Sedang Diputar</span></span>
-    <span class="player-title">Se Me Nota (Agarrame)</span>
-    <span class="player-sub mono-sm"><span class="player-artist">Chimbala x Omega</span></span>
+    <span class="player-title">Hong Kong</span>
+    <span class="player-sub mono-sm"><span class="player-artist">The Weeknd (feat. Faye Wong)</span></span>
   </div>
   <div class="player-controls">
-    <button type="button" class="play-btn" id="playBtn" aria-label="Putar Se Me Nota (Agarrame)" aria-pressed="false">
+    <button type="button" class="play-btn" id="playBtn" aria-label="Putar Hong Kong" aria-pressed="false">
       <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
     </button>
-    <button type="button" class="loop-btn" id="loopBtn" aria-label="Aktifkan loop" aria-pressed="false" title="Ulangi">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
-    </button>
     <div class="seek-wrap">
-      <input type="range" class="seek" id="seekBar" min="0" max="177" step="0.1" value="0" aria-label="Posisi lagu, geser untuk mencari">
+      <input type="range" class="seek" id="seekBar" min="0" max="223" step="0.1" value="0" aria-label="Posisi lagu, geser untuk mencari">
     </div>
-    <span class="player-time" aria-label="Waktu putar"><span id="curTime">0:00</span><span class="sep" aria-hidden="true">/</span><span id="durTime">2:57</span></span>
+    <span class="player-time" aria-label="Waktu putar"><span id="curTime">0:00</span><span class="sep" aria-hidden="true">/</span><span id="durTime">3:43</span></span>
     <span class="format-badge" aria-hidden="true">YouTube</span>
   </div>
   <div class="yt-holder" aria-hidden="true"><div id="ytPlayer"></div></div>
@@ -774,7 +765,6 @@ footer{background:var(--paper)}
   altEls.forEach(function(el){el.setAttribute('data-alt-id',el.getAttribute('alt'));});
   var dockEl=document.getElementById('playerdock');
   var playBtnEl=document.getElementById('playBtn');
-  var loopBtnEl=document.getElementById('loopBtn');
   var seekEl=document.getElementById('seekBar');
   var timeEl=document.querySelector('.player-time');
   function setLang(lang){
@@ -790,12 +780,7 @@ footer{background:var(--paper)}
     if(timeEl) timeEl.setAttribute('aria-label',en?'Playback time':'Waktu putar');
     if(playBtnEl){
       var playing=dockEl&&dockEl.classList.contains('is-playing');
-      playBtnEl.setAttribute('aria-label',playing?(en?'Pause: Se Me Nota (Agarrame)':'Jeda: Se Me Nota (Agarrame)'):(en?'Play Se Me Nota (Agarrame)':'Putar Se Me Nota (Agarrame)'));
-    }
-    if(loopBtnEl){
-      var loopOn=loopBtnEl.classList.contains('active');
-      loopBtnEl.setAttribute('aria-label',loopOn?(en?'Disable loop':'Matikan loop'):(en?'Enable loop':'Aktifkan loop'));
-      loopBtnEl.setAttribute('title',en?'Loop':'Ulangi');
+      playBtnEl.setAttribute('aria-label',playing?(en?'Pause: Hong Kong':'Jeda: Hong Kong'):(en?'Play Hong Kong':'Putar Hong Kong'));
     }
     document.documentElement.lang=lang;
     if(navMain) navMain.setAttribute('aria-label',lang==='en'?'Main navigation':'Navigasi utama');
@@ -815,12 +800,11 @@ footer{background:var(--paper)}
 (function(){
   var bar=document.getElementById('playerdock');
   var btn=document.getElementById('playBtn');
-  var loopBtn=document.getElementById('loopBtn');
   var seek=document.getElementById('seekBar');
   var cur=document.getElementById('curTime');
   var dur=document.getElementById('durTime');
   if(!bar||!btn||!seek) return;
-  var player=null, ready=false, loop=false, seeking=false, timer=null;
+  var player=null, ready=false, loop=true, seeking=false, timer=null, wantPlay=false, lastToggle=0;
   function fmt(s){
     if(!isFinite(s)||s<0) s=0;
     s=Math.floor(s);
@@ -837,7 +821,7 @@ footer{background:var(--paper)}
     bar.classList.toggle('is-playing',playing);
     btn.setAttribute('aria-pressed',playing?'true':'false');
     var en=document.documentElement.lang==='en';
-    btn.setAttribute('aria-label',playing?(en?'Pause: Se Me Nota (Agarrame)':'Jeda: Se Me Nota (Agarrame)'):(en?'Play Se Me Nota (Agarrame)':'Putar Se Me Nota (Agarrame)'));
+    btn.setAttribute('aria-label',playing?(en?'Pause: Hong Kong':'Jeda: Hong Kong'):(en?'Play Hong Kong':'Putar Hong Kong'));
   }
   function syncDuration(){
     if(!ready||!player||!player.getDuration) return;
@@ -861,49 +845,55 @@ footer{background:var(--paper)}
   function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('ytPlayer',{
-      videoId:'yxlE4alDecE',
+      videoId:'hX9S94XsySk',
       playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1},
       events:{
-        onReady:function(){ ready=true; syncDuration(); },
+        onReady:function(){ ready=true; bar.classList.remove('is-loading'); syncDuration(); if(wantPlay){ player.playVideo(); } },
         onStateChange:function(e){
           if(e.data===YT.PlayerState.PLAYING){
+            wantPlay=true;
             setPlayingUI(true);
             startTimer();
             syncDuration();
           } else if(e.data===YT.PlayerState.PAUSED){
+            wantPlay=false;
             setPlayingUI(false);
             stopTimer();
             tick();
           } else if(e.data===YT.PlayerState.ENDED){
             stopTimer();
-            if(loop){
-              player.seekTo(0,true);
-              player.playVideo();
-            } else {
-              setPlayingUI(false);
-              seek.value=0;
-              paintSeek();
-              if(cur) cur.textContent='0:00';
-            }
+            player.seekTo(0,true);
+            player.playVideo();
           }
+        },
+        onError:function(){
+          wantPlay=false;
+          bar.classList.remove('is-loading');
+          setPlayingUI(false);
+          stopTimer();
         }
       }
     });
   };
   btn.addEventListener('click',function(){
-    if(!ready||!player) return;
-    if(player.getPlayerState()===YT.PlayerState.PLAYING){ player.pauseVideo(); }
-    else { player.playVideo(); }
+    var now=Date.now();
+    if(now-lastToggle<400) return;
+    lastToggle=now;
+    if(wantPlay){
+      wantPlay=false;
+      bar.classList.remove('is-loading');
+      setPlayingUI(false);
+      if(ready&&player) player.pauseVideo();
+    } else {
+      wantPlay=true;
+      setPlayingUI(true);
+      if(!ready||!player){
+        bar.classList.add('is-loading');
+        return;
+      }
+      player.playVideo();
+    }
   });
-  if(loopBtn){
-    loopBtn.addEventListener('click',function(){
-      loop=!loop;
-      loopBtn.classList.toggle('active',loop);
-      loopBtn.setAttribute('aria-pressed',loop?'true':'false');
-      var en=document.documentElement.lang==='en';
-      loopBtn.setAttribute('aria-label',loop?(en?'Disable loop':'Matikan loop'):(en?'Enable loop':'Aktifkan loop'));
-    });
-  }
   seek.addEventListener('input',function(){
     seeking=true;
     paintSeek();
