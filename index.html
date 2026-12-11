@@ -690,18 +690,18 @@ a,.btn,.lang-btn,.play-btn,.chip,.tag2,.foot-col a,.contact-item a{transition:ba
 <div class="playerdock" id="playerdock" role="region" aria-label="Pemutar media">
   <div class="player-meta">
     <span class="player-label mono"><i aria-hidden="true"></i><span data-i18n="player.now">Sedang Diputar</span></span>
-    <span class="player-title">Hong Kong</span>
-    <span class="player-sub mono-sm"><span class="player-artist">The Weeknd feat. Faye Wong</span></span>
+    <span class="player-title">メタり！！</span>
+    <span class="player-sub mono-sm"><span class="player-artist">BABYMETAL feat. Tom Morello</span></span>
   </div>
   <div class="player-controls">
-    <button type="button" class="play-btn" id="playBtn" aria-label="Putar Hong Kong" aria-pressed="false">
+    <button type="button" class="play-btn" id="playBtn" aria-label="Putar メタり！！" aria-pressed="false">
       <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
     </button>
     <div class="seek-wrap">
       <input type="range" class="seek" id="seekBar" min="0" max="223" step="0.1" value="0" aria-label="Posisi lagu, geser untuk mencari">
     </div>
-    <span class="player-time" aria-label="Waktu putar"><span id="curTime">0:00</span><span class="sep" aria-hidden="true">/</span><span id="durTime">3:43</span></span>
+    <span class="player-time" aria-label="Waktu putar"><span id="curTime">0:00</span><span class="sep" aria-hidden="true">/</span><span id="durTime">3:28</span></span>
     <span class="format-badge" aria-hidden="true">YouTube</span>
   </div>
   <div class="yt-holder" aria-hidden="true"><div id="ytPlayer"></div></div>
@@ -879,7 +879,7 @@ a,.btn,.lang-btn,.play-btn,.chip,.tag2,.foot-col a,.contact-item a{transition:ba
     if(timeEl) timeEl.setAttribute('aria-label',en?'Playback time':'Waktu putar');
     if(playBtnEl){
       var playing=dockEl&&dockEl.classList.contains('is-playing');
-      playBtnEl.setAttribute('aria-label',playing?(en?'Pause: Hong Kong':'Jeda: Hong Kong'):(en?'Play Hong Kong':'Putar Hong Kong'));
+      playBtnEl.setAttribute('aria-label',playing?(en?'Pause: メタり！！':'Jeda: メタり！！'):(en?'Play メタり！！':'Putar メタり！！'));
     }
     document.documentElement.lang=lang;
     if(navMain) navMain.setAttribute('aria-label',lang==='en'?'Main navigation':'Navigasi utama');
@@ -921,7 +921,7 @@ a,.btn,.lang-btn,.play-btn,.chip,.tag2,.foot-col a,.contact-item a{transition:ba
     bar.classList.toggle('is-playing',playing);
     btn.setAttribute('aria-pressed',playing?'true':'false');
     var en=document.documentElement.lang==='en';
-    btn.setAttribute('aria-label',playing?(en?'Pause: Hong Kong':'Jeda: Hong Kong'):(en?'Play Hong Kong':'Putar Hong Kong'));
+    btn.setAttribute('aria-label',playing?(en?'Pause: メタり！！':'Jeda: メタり！！'):(en?'Play メタり！！':'Putar メタり！！'));
   }
   function setLoadingUI(loading){
     bar.classList.toggle('is-loading',loading);
@@ -948,8 +948,8 @@ a,.btn,.lang-btn,.play-btn,.chip,.tag2,.foot-col a,.contact-item a{transition:ba
   function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('ytPlayer',{
-      videoId:'hX9S94XsySk',
-      playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1,loop:1,playlist:'hX9S94XsySk'},
+      videoId:'hkij4LvACZ0',
+      playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1,loop:1,playlist:'hkij4LvACZ0'},
       events:{
         onReady:function(){
           ready=true;
