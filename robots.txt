@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leunami-onyx.github.io/imanuel-profile/sitemap.xml
